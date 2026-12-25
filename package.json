@@ -1,0 +1,1 @@
+{ "name": "pothole-postmortem", "version": "1.0.0", "private": true, "description": "Works backwards from a pothole photo to the likely cause.", "license": "MIT", "scripts": { "start": "node dev.js", "test": "node --test" }, "engines": { "node": ">=20" } }

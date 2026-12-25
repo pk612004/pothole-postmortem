@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pothole Postmortem</title>
+<meta name="description" content="An investigation tool that works backwards from a pothole photo to the likely cause. It marks evidence on the photo, lets an AI defence argue back, and replays the failure on a rotating 3D cut-away road at night. Includes eight sample cases and photo upload. Also: road autopsy, pothole root cause, crime scene dashboard.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Saira:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl" aria-label="3D model of the road. Drag to turn it."></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<main>
+<section id="scene">
+  <header><p class="eyebrow"><span class="dot"></span>Road autopsy unit</p><h1>Pothole <em>Postmortem</em></h1><p>Everyone finds potholes. This finds what killed the road.</p></header>
+  <aside id="file" aria-live="polite">
+    <div id="photo"><img id="img" alt=""><div id="boxes"></div><div id="scan" hidden></div></div>
+    <div class="pad"><div id="verdict"><div id="gauge" aria-hidden="true"><b></b></div><div><p id="ctitle"></p><h2 id="cause"></h2><p id="alias"></p></div></div>
+      <p id="conf"></p><p id="sum"></p></div>
+  </aside>
+  <div id="deck">
+    <div class="tabs" role="group" aria-label="Timeline"><button data-m="die">How it died</button><button data-m="patch">Patch only</button><button data-m="fix">Fix the cause</button></div>
+    <p id="stage"></p>
+    <div id="scrub"><button id="play" aria-label="Play"></button><input id="time" type="range" min="0" max="100" value="100" aria-label="Time, from intact road to pothole"></div>
+    <p class="fine">3D model shows how this cause works. It is not measured from the photo.</p>
+  </div>
+</section>
+<section id="strip"><label id="up" tabindex="0"><input id="pick" type="file" accept="image/*"><i aria-hidden="true">+</i><b>New case</b></label><div id="thumbs"></div></section>
+<div class="tape" aria-hidden="true"><div><span>Road autopsy ✦ Do not just patch ✦ Find the cause ✦ Road autopsy ✦ Do not just patch ✦ Find the cause ✦ </span><span>Road autopsy ✦ Do not just patch ✦ Find the cause ✦ Road autopsy ✦ Do not just patch ✦ Find the cause ✦ </span></div></div>
+<section id="report"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">01 · Evidence and verdict</p><h2>The case file</h2></div>
+  <div class="cols">
+    <div class="card reveal"><h3>Evidence in the photo</h3><ol id="ev"></ol></div>
+    <div class="card reveal" style="--i:1"><h3>Suspects</h3><div id="sus"></div><h3>The defence objects</h3><p id="def"></p><p id="pen" class="fine"></p></div>
+    <div class="card reveal" style="--i:2"><h3>Prove it on site</h3><ul id="tests"></ul><h3>The repair</h3><dl><dt>If it is only patched</dt><dd id="pat"></dd><dt>If the cause is fixed</dt><dd id="fixt"></dd></dl><button id="copy">Copy the report</button></div>
+  </div></div></section>
+<section id="board"><div class="wrap"><div class="head reveal"><p class="eyebrow">02 · Repeat offenders</p><h2>Most wanted</h2><p id="bsum"></p></div><div id="cards"></div></div></section>
+<section id="how"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">03 · The method</p><h2>How the verdict is reached</h2></div>
+  <div class="cols">
+    <div class="card reveal"><span class="num">01</span><h3>The examiner</h3><p>An AI marks what it can see and names suspects. Every suspect needs evidence in the photo.</p></div>
+    <div class="card reveal" style="--i:1"><span class="num">02</span><h3>The defence</h3><p>A second AI call looks at the same photo and argues the other side. It can strike out evidence.</p></div>
+    <div class="card reveal" style="--i:2"><span class="num">03</span><h3>The judge</h3><p>Plain code, not AI. It caps confidence at 60, 75 or 85% by how many kinds of evidence hold up, and leaves weak cases open.</p></div></div>
+  <p class="fine reveal">A photo can suggest a cause, never prove one. The eight sample cases use photos our team took on roads in and around Patiala. Their readings were prepared with AI and nobody has checked them on site. Your uploaded photo is resized in your browser and sent to the AI for reading; this site does not store it.</p></div></section>
+</main>
+<script src="shared.js"></script><script src="cases.js"></script><script src="vendor/three.min.js"></script><script src="scene.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+{ "functions": { "api/autopsy.js": { "maxDuration": 60 } } }
