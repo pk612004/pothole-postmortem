@@ -85,10 +85,12 @@ test('the page works like a visitor expects', { skip: !browser && 'no Chrome or 
   await js(`document.querySelector('#cards .sat button').click()`); await sleep(2000);
   a.ok(await js('scrollY') < 50);
 
-  // With reduced motion, Play jumps straight to the last step instead of animating.
+  // With reduced motion, ambient motion stays still, but a story the visitor asks for still plays.
   await go(1600, 900, 'reduce');
-  await js(`document.querySelector('.tabs [data-m=fix]').click()`);
-  a.equal(await text('stage'), 'The road holds'); a.equal(await js(`document.getElementById('play').getAttribute('aria-label')`), 'Play');
+  a.ok(await js('PMAPP.road.still'), 'ambient motion should be still');
+  await js(`document.querySelector('.tabs [data-m=fix]').click()`); await sleep(300);
+  a.equal(await js(`document.getElementById('play').getAttribute('aria-label')`), 'Pause');
+  a.equal(await text('stage'), 'The damaged road is opened up');
   a.equal(await js(`getComputedStyle(document.querySelector('.reveal')).opacity`), '1');
 
   // Phone width: nothing spills sideways.

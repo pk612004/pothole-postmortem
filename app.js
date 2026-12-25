@@ -16,7 +16,9 @@ function setTime(p) { // 0..1 along the chosen story
 function playing(on) { $('play').className = on ? 'on' : ''; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); }
 function gauge(v, x) { $('gauge').style.setProperty('--v', v); $('gauge').firstChild.textContent = x; }
 function stop() { cancelAnimationFrame(raf); raf = 0; playing(false); }
-function play() { stop(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return setTime(1); const t0 = performance.now(), D = 6500; playing(true); const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / D)); setTime(p); if (p < 1) raf = requestAnimationFrame(step); else stop(); }; raf = requestAnimationFrame(step); }
+// Playback runs only when the visitor asks for it (a tab or Play), so it plays even with reduced motion.
+// The scene's ambient motion (rain, camera sway, the rolling wheel) stays still in that case. The first step shows at once.
+function play() { stop(); const t0 = performance.now(), D = 6500; playing(true); setTime(0); const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / D)); setTime(p); if (p < 1) raf = requestAnimationFrame(step); else stop(); }; raf = requestAnimationFrame(step); }
 function setMode(m, go) { mode = m; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); go ? play() : (stop(), setTime(m === 'die' ? 1 : 0)); }
 
 function show(c, go) {
